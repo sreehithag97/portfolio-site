@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a131a">
+<title>Orbital Relay</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./game.mjs"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><p class="eyebrow">MISSION CONTROL / 01</p><h1>Orbital <i>Relay</i></h1></div>
+    <button class="quiet" id="sound" aria-pressed="false">Sound off</button>
+  </header>
+  <div class="layout">
+    <section class="flight" aria-label="Flight deck">
+      <div class="flighthdr"><span><i class="dot"></i> FLIGHT DECK</span><span id="flight-sector">SECTOR 01 / 03</span></div>
+      <div class="stage">
+        <canvas id="radar" width="680" height="610" aria-label="Three orbit lanes containing signals, debris, and the extraction gate"></canvas>
+        <div class="overlay" id="overlay">
+          <p class="eyebrow" id="overlay-kicker">FLIGHT BRIEFING</p>
+          <h2 id="overlay-title">Run the relay.</h2>
+          <p id="overlay-copy">Collect every signal, dodge moving debris, then reach the gate on the middle orbit.</p>
+          <button class="primary" id="launch">Launch mission <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="controls" aria-label="Flight controls">
+        <button data-control="in" aria-keyshortcuts="ArrowUp"><kbd>↑</kbd> Inward</button>
+        <button data-control="out" aria-keyshortcuts="ArrowDown"><kbd>↓</kbd> Outward</button>
+        <button data-control="reverse" aria-keyshortcuts="Space"><kbd>␣</kbd> Reverse</button>
+        <button data-control="pause" aria-keyshortcuts="Escape P"><kbd>P</kbd> Pause</button>
+      </div>
+    </section>
+    <aside>
+      <section class="panel">
+        <p class="eyebrow">TELEMETRY</p>
+        <h2 id="sector-name">First Light</h2>
+        <div class="metrics">
+          <div><span>Signals</span><strong id="signals">0 / 4</strong></div>
+          <div><span>Score</span><strong id="score">0000</strong></div>
+          <div><span>Shields</span><strong id="shields">3 / 3</strong></div>
+          <div><span>Best</span><strong id="best">0000</strong></div>
+        </div>
+        <div class="route" id="route" aria-label="Sector progress"></div>
+      </section>
+      <section class="panel legend">
+        <h2>Radar key</h2>
+        <ul>
+          <li><span class="icon signal"></span><div><strong>Signal</strong><p>Switch lanes to collect it.</p></div></li>
+          <li><span class="icon debris"></span><div><strong>Debris</strong><p>A collision costs one shield.</p></div></li>
+          <li><span class="icon gate"></span><div><strong>Extraction gate</strong><p>Opens when all signals are collected.</p></div></li>
+        </ul>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
