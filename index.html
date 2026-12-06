@@ -13,7 +13,7 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="masthead"><div class="shell header-row">
 <a href="#main" class="wordmark" aria-label="Sreehitha Gangula, home">SG<span>.</span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#engineering">Case study</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <button class="motion" type="button" aria-pressed="false" id="motion">Pause motion</button>
 </div></header>
 <main id="main">
@@ -22,11 +22,25 @@
 <p class="eyebrow"><span class="signal"></span>FULL-STACK SOFTWARE ENGINEER</p>
 <h1 id="name">Sreehitha <em>Gangula.</em></h1>
 <p class="lede">I build web applications from the React interface to the APIs and data that power it.</p>
-<div class="hero-actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="#contact">Get in touch</a></div>
+<div class="hero-actions"><a class="button primary" href="#engineering">Read the case study</a><a class="button secondary" href="#contact">Get in touch</a></div>
 </div>
 <div class="art" aria-hidden="true"><div class="art-grid"></div><div class="orbits">
 <span class="ring ring-one"></span><span class="ring ring-two"></span><span class="ring ring-three"></span><span class="ring ring-four"></span><span class="core"></span>
 </div><div class="art-label a">React</div><div class="art-label b">APIs</div><div class="art-label c">Data</div></div>
+</section>
+<section id="engineering" class="shell section" aria-labelledby="engineering-title">
+<div class="section-head">
+<p class="eyebrow">ENGINEERING CASE STUDY</p>
+<h2 id="engineering-title">How do you roll back safely?</h2>
+<p>I built Release Room, a browser-based simulator that models what happens when an upstream step needs to be reverted after a rollout.</p>
+</div>
+<div class="timeline">
+<details open><summary><span><strong>Model the dependencies</strong><small>Release planning</small></span></summary><p>Each step declares its prerequisites in a directed graph. The simulator blocks verification until those prerequisites are complete, and the same planner finds the downstream steps affected by a rollback.</p></details>
+<details open><summary><span><strong>Reopen only the affected work</strong><small>Failure recovery</small></span></summary><p>I apply rollbacks in reverse dependency order. Verified downstream steps reopen, while unrelated work stays verified. The simulator also checks saved session data against the dependency rules before using it.</p></details>
+<details><summary><span><strong>Test the failure path</strong><small>Verification</small></span></summary><p>Across six simulated release scenarios, automated tests check that an early rollout is blocked, a valid plan can complete, and rolling back an upstream step reopens exactly the affected work. A separate test checks invalid saved state. I kept the transition logic in a separate module so these rules can be tested without a browser.</p></details>
+<details><summary><span><strong>Keep rollout controls reusable</strong><small>Related component design</small></span></summary><p>In Release Workbench UI, an account and flag key map to a stable rollout bucket. Increasing the percentage keeps existing accounts eligible. The Web Component emits a change event so a host application can connect its own settings API.</p><p><a href="./release-components/">Try the feature flag panel</a></p></details>
+</div>
+<div class="hero-actions"><a class="button primary" href="https://sreehithag97.github.io/release-room/">Try the rollback simulator</a><a class="button secondary" href="https://github.com/sreehithag97/release-room">Read the code and tests</a></div>
 </section>
 <section id="work" class="shell section">
 <div class="section-head"><p class="eyebrow">PORTFOLIO</p><h2>Selected work</h2><p>Explore the engineering choices behind each project, then try the live demo.</p></div>
