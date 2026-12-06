@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Workbench | Component demo</title>
+<link rel="stylesheet" href="./components.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef3fa; color: #19273c; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 72rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+  header { margin-bottom: 2.5rem; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); line-height: 1.04; letter-spacing: -.055em; margin: .55rem 0; }
+  header p { color: #526279; max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .dashboard { background: #142742; color: #edf4ff; border-radius: 1rem; padding: 1.75rem; }
+  .dashboard h2 { margin: 0; font-size: 1.3rem; }
+  .dashboard p { color: #bdcde4; margin: .4rem 0 1rem; }
+  .line { display: flex; gap: .75rem; align-items: center; justify-content: space-between; }
+  pre { margin: 1rem 0 0; overflow: auto; padding: 1rem; border: 1px solid #39506e; border-radius: .6rem; color: #b5e9fe; font-size: .9rem; }
+  footer { margin-top: 1.3rem; color: #526279; }
+  a { color: #244dc1; }
+</style>
+<main>
+  <header>
+    <small>RELEASE WORKBENCH UI</small>
+    <h1>Roll out with control.</h1>
+    <p>Try a feature flag, preview which accounts qualify, and see the change event your app receives.</p>
+  </header>
+  <div class="grid">
+    <release-flag id="checkout" flag="checkout-v2" label="New checkout" percentage="35" enabled></release-flag>
+    <section class="dashboard" aria-labelledby="event-title">
+      <div class="line"><h2 id="event-title">Release state</h2><release-status id="state" state="live"></release-status></div>
+      <p>Adjust the flag to see the payload from <code>rollout-change</code>.</p>
+      <pre id="payload"></pre>
+    </section>
+  </div>
+  <footer><a href="./README.md">Installation and usage</a></footer>
+</main>
+<script type="module">
+  import './components.js';
+  const flag = document.querySelector('#checkout');
+  const state = document.querySelector('#state');
+  const payload = document.querySelector('#payload');
+  function sync(value) {
+    state.setAttribute('state', value.enabled ? (value.percentage ? 'live' : 'draft') : 'paused');
+    payload.textContent = JSON.stringify(value, null, 2);
+  }
+  sync(flag.value);
+  flag.addEventListener('rollout-change', event => sync(event.detail));
+</script>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "release-workbench-ui",
+  "version": "0.1.0",
+  "description": "Framework-free feature rollout and release status components",
+  "type": "module",
+  "exports": {".": "./components.js", "./rollout": "./rollout.js", "./styles.css": "./components.css"},
+  "files": ["components.js", "components.css", "rollout.js"],
+  "scripts": {"test": "node --test"},
+  "license": "MIT"
+}
