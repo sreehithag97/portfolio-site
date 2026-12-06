@@ -9,3 +9,7 @@ No build step or runtime dependency is required. Serve the directory with a stat
 ## Release Workbench UI
 
 Reusable feature flag and release status components. See the [component source and usage guide](./release-components) or [try the demo](https://sreehithag97.github.io/portfolio-site/release-components/).
+
+## Orbital Relay
+
+A three-sector browser arcade game. [Play Orbital Relay](https://sreehithag97.github.io/portfolio-site/orbital-relay/) or [view the source and controls](./orbital-relay).
